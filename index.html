@@ -1,12 +1,525 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My GitHub Pages Site</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f4a40">
+<meta name="description" content="印刷・紙・色を少しずつ学ぶための学習ロードマップ">
+<title>紙と印刷の学習ノート</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232f4a40'/%3E%3Cg transform='translate(16 26)'%3E%3Crect x='-3' y='-20' width='6' height='20' rx='1' fill='%23dcae45' transform='rotate(-35)'/%3E%3Crect x='-3' y='-20' width='6' height='20' rx='1' fill='%23dc9fa0'/%3E%3Crect x='-3' y='-20' width='6' height='20' rx='1' fill='%238bacbc' transform='rotate(35)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@500&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --forest: #2f4a40;
+  --ink: #26352f;
+  --sub: #56655e;
+  --ground: #e4eae1;
+  --card: #fbfcf9;
+  --line: #c5d0c4;
+  --control: #7d8c83;
+  --mustard: #dcae45;
+  --sage: #92ad86;
+  --pink: #dc9fa0;
+  --blue: #8bacbc;
+  --plum: #b18a9f;
+  --danger: #96413f;
+  --head: "Kiwi Maru", "Hiragino Maru Gothic ProN", serif;
+  --body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--ground); color: var(--ink);
+  font: 400 16px/1.7 var(--body);
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+}
+h1, h2, h3 { font-family: var(--head); font-weight: 500; line-height: 1.4; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+ul { list-style: none; margin: 0; padding: 0; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--forest); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+
+/* 見本帳 */
+.hero { background: var(--forest); color: #f4f7f1; padding: calc(28px + env(safe-area-inset-top)) 0 0; overflow: hidden; }
+.hero h1 { font-size: clamp(1.6rem, 6.5vw, 2.2rem); }
+.hero p { color: #cfdbd1; margin-top: 4px; }
+.fan { display: block; width: 100%; max-width: 460px; margin: 16px auto 0; }
+.blade rect { fill: #3d5b50; stroke: #6c877b; stroke-width: 1; transition: fill .35s; }
+.blade.on rect { fill: var(--c); stroke: #f4f7f1; }
+.fan text { fill: #f4f7f1; font-family: var(--head); text-anchor: middle; }
+
+/* タブ */
+.tabs {
+  position: fixed; z-index: 5; inset: auto 0 0; background: var(--card);
+  border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom);
+}
+.tabs .wrap { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 4px; }
+.tabs button {
+  border: 0; background: none; min-height: 60px; padding: 6px 2px; font-size: .84rem; color: var(--sub);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+}
+.tabs button:focus-visible { outline-offset: -4px; }
+.tabs i { width: 26px; height: 9px; border-radius: 2px; background: var(--line); }
+.tabs [aria-current] { color: var(--ink); font-weight: 700; }
+.tabs [aria-current] i { background: var(--c); }
+
+main.wrap { padding-top: 28px; }
+.lead { margin-bottom: 20px; }
+.lead h2 { font-size: 1.45rem; }
+.lead p, .small { color: var(--sub); font-size: .9rem; }
+.stack { display: grid; gap: 16px; }
+.card { background: var(--card); border-radius: 6px; overflow: hidden; min-width: 0; }
+.pad { padding: 16px; }
+
+/* ステップ */
+.chip { background: var(--c); padding: 14px 16px 12px; display: flex; justify-content: space-between; align-items: end; gap: 12px; }
+.chip span { font-size: .86rem; }
+.chip .count { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 700; }
+.chip h3 { font-size: 1.2rem; }
+.checks li + li { border-top: 1px solid var(--line); }
+.checks label { display: flex; gap: 12px; padding: 12px 16px; cursor: pointer; }
+.checks input { appearance: none; flex: none; width: 26px; height: 26px; margin: 1px 0 0; border: 2px solid var(--control); border-radius: 4px; background: #fff; display: grid; place-content: center; cursor: pointer; }
+.checks input:checked { background: var(--c); border-color: var(--ink); }
+.checks input:checked::after { content: ""; width: 7px; height: 13px; border: solid var(--ink); border-width: 0 3px 3px 0; transform: translateY(-2px) rotate(45deg); }
+.checks b, .checks small { display: block; }
+.checks small { font-size: .86rem; color: var(--sub); line-height: 1.6; }
+.ref { border-top: 1px solid var(--line); padding: 12px 16px; font-size: .9rem; }
+section h2.sec { font-size: 1.25rem; margin: 36px 0 10px; }
+.plan li { display: grid; grid-template-columns: 5.5em 1fr; gap: 12px; padding: 12px 16px; }
+.plan li + li { border-top: 1px solid var(--line); }
+.plan .now { background: #f3e3b6; }
+.plan b { white-space: nowrap; }
+
+/* 集める */
+.sum { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); }
+.sum div { background: var(--card); padding: 14px 16px; }
+.sum strong { display: block; font: 500 1.5rem/1.3 var(--head); font-variant-numeric: tabular-nums; }
+.item { display: grid; gap: 10px; }
+.item .top { display: flex; justify-content: space-between; gap: 12px; }
+.item h3 { font-size: 1.05rem; overflow-wrap: anywhere; }
+.item .price { white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--control); border-radius: 6px; overflow: hidden; }
+.seg button { border: 0; background: #fff; min-height: 44px; padding: 4px; font-size: .9rem; }
+.seg button + button { border-left: 1px solid var(--control); }
+.seg button:focus-visible { outline-offset: -4px; }
+.seg [aria-pressed=true] { background: var(--c); font-weight: 700; }
+
+/* フォーム */
+form { display: grid; gap: 14px; }
+.field { display: grid; gap: 4px; min-width: 0; font-weight: 700; font-size: .9rem; }
+.field input, .field textarea, .field select { width: 100%; min-width: 0; font-size: 16px; font-weight: 400; border: 1px solid var(--control); border-radius: 6px; background: #fff; padding: 10px 12px; min-height: 46px; }
+.field textarea { resize: vertical; min-height: 72px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { border: 1px solid var(--forest); background: var(--forest); color: #fff; border-radius: 6px; padding: 8px 18px; min-height: 46px; font-weight: 700; }
+.btn.sub { background: transparent; color: var(--ink); }
+.btn:disabled { opacity: .45; cursor: default; }
+.link { border: 0; background: none; padding: 8px 4px; min-height: 44px; font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; }
+.link.del { color: var(--danger); }
+.memo dl { margin: 10px 0 0; display: grid; gap: 8px; }
+.memo dt { font-size: .82rem; color: var(--sub); }
+.memo dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.memo h3, .pal h3 { font-size: 1.1rem; overflow-wrap: anywhere; }
+.empty { border: 1px dashed var(--control); border-radius: 6px; padding: 24px 16px; text-align: center; color: var(--sub); }
+
+/* 配色 */
+.colors { display: flex; height: 120px; }
+.colors label { flex: 1; min-width: 0; position: relative; }
+.colors input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.colors label:focus-within { box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 6px #fff; }
+.strip { display: flex; }
+.strip button { flex: 1; min-width: 0; border: 0; padding: 72px 0 8px; font-size: .72rem; font-variant-numeric: tabular-nums; }
+.strip button:focus-visible { outline-offset: -5px; outline-color: currentColor; }
+
+details { margin-top: 40px; border-top: 1px solid var(--line); padding: 12px 0; }
+summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
+details .row { margin-top: 12px; }
+.toast { position: fixed; z-index: 9; left: 16px; right: 16px; bottom: calc(76px + env(safe-area-inset-bottom)); max-width: 440px; margin: auto; background: var(--ink); color: #fff; border-radius: 6px; padding: 6px 8px 6px 16px; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.toast button { border: 0; background: none; color: #f3d58c; font-weight: 700; min-height: 44px; padding: 0 12px; white-space: nowrap; }
+
+@media (min-width: 760px) {
+  body { padding-bottom: 60px; }
+  .tabs { position: sticky; inset: 0 0 auto; border: 0; border-bottom: 1px solid var(--line); }
+  .toast { bottom: 24px; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 360px; align-items: center; gap: 24px; }
+  .fan { margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
 </head>
 <body>
-    <h1>Welcome to My GitHub Pages Site</h1>
-    <p>This is my first GitHub Pages deployment!</p>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>紙と印刷の<br>学習ノート</h1>
+      <p>ひとつ学ぶと、見本帳に1色ふえます。</p>
+    </div>
+    <svg class="fan" id="fan" viewBox="0 0 400 214" role="img"></svg>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="ページ切り替え"><div class="wrap">
+  <button data-tab="road" style="--c:var(--mustard)"><i></i>ロードマップ</button>
+  <button data-tab="items" style="--c:var(--sage)"><i></i>あつめる</button>
+  <button data-tab="memo" style="--c:var(--pink)"><i></i>紙メモ</button>
+  <button data-tab="color" style="--c:var(--blue)"><i></i>配色ノート</button>
+</div></nav>
+
+<main class="wrap">
+  <section id="road">
+    <div class="lead"><h2>学習ロードマップ</h2><p>順番は目安。気になるところから始めて大丈夫。</p></div>
+    <div class="stack" id="steps"></div>
+    <h2 class="sec">2027年の進め方</h2>
+    <ul class="card plan" id="plan"></ul>
+    <p class="small" style="margin-top:8px">遅れても大丈夫。受検日は申し込み前に公式サイトで確認。</p>
+  </section>
+
+  <section id="items" hidden>
+    <div class="lead"><h2>本とサンプルをあつめる</h2><p>価格は2026年12月のメモで、送料は別。注文前に公式サイトで確認。</p></div>
+    <div class="stack">
+      <div class="card sum"><div>これから買う<strong id="sumWant"></strong></div><div>注文済み・届いた<strong id="sumDone"></strong></div></div>
+      <div class="stack" id="itemList"></div>
+      <form class="card pad" id="itemForm">
+        <h3>ほしいものを追加</h3>
+        <label class="field">名前<input name="name" required maxlength="80" autocomplete="off"></label>
+        <label class="field">価格（円）<input name="price" type="number" inputmode="numeric" min="0" max="9999999" step="1" placeholder="0"></label>
+        <div><button class="btn">追加する</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="memo" hidden>
+    <div class="lead"><h2>紙メモ</h2><p>サンプルが届いたら、触って感じたことを残す場所。</p></div>
+    <div class="stack">
+      <form class="card pad" id="memoForm">
+        <h3 id="memoHead">新しい紙メモ</h3>
+        <label class="field">紙の名前<input name="name" required maxlength="80" autocomplete="off" placeholder="例：わら半紙"></label>
+        <label class="field">手触りはどうか<textarea name="touch" maxlength="1000"></textarea></label>
+        <label class="field">色はどんなふうに見えるか<textarea name="look" maxlength="1000"></textarea></label>
+        <label class="field">どんなお店に似合うか<textarea name="shop" maxlength="1000"></textarea></label>
+        <label class="field">自分なら何を作りたいか<textarea name="make" maxlength="1000"></textarea></label>
+        <div class="row"><button class="btn">メモを保存</button><button type="button" class="btn sub" id="memoCancel" hidden>編集をやめる</button></div>
+      </form>
+      <div class="stack" id="memoList"></div>
+    </div>
+  </section>
+
+  <section id="color" hidden>
+    <div class="lead"><h2>配色ノート</h2><p>好きな3〜5色の組み合わせを集める。色をタップすると変更できます。</p></div>
+    <div class="stack">
+      <form class="card" id="palForm" style="gap:0">
+        <div class="colors" id="colors"></div>
+        <div class="pad stack">
+          <div class="row"><button type="button" class="btn sub" id="colorAdd">色をふやす</button><button type="button" class="btn sub" id="colorDel">色をへらす</button></div>
+          <label class="field">配色の名前<input name="name" required maxlength="60" autocomplete="off" placeholder="例：喫茶店のクリームソーダ"></label>
+          <label class="field">季節<select name="season"><option value="">決めない</option><option>春</option><option>夏</option><option>秋</option><option>冬</option></select></label>
+          <div><button class="btn">配色を保存</button></div>
+        </div>
+      </form>
+      <div class="stack" id="palList"></div>
+    </div>
+  </section>
+
+  <details>
+    <summary>記録のバックアップ</summary>
+    <p class="small">記録はこのブラウザの中だけに保存され、公開はされません。しばらく開かなかったり、履歴を消したりすると記録が消えることがあるので、ときどきファイルに保存しておくと安心です。</p>
+    <div class="row"><button class="btn sub" id="save">ファイルに保存</button><button class="btn sub" id="load">ファイルから戻す</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+  </details>
+</main>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script>
+"use strict";
+const STEPS = [
+  { c: "#dcae45", title: "印刷と入稿の基礎", time: "2〜3週間", items: [
+    ["rgb", "RGB・CMYK・特色", "画面の光の色と、インクの色の違い"],
+    ["dpi", "画像解像度", "カラー印刷は原寸で350dpiがよく使われる目安"],
+    ["bleed", "トンボ・塗り足し", "断ち落としは仕上がりの外へ3mmのばすのが一般的"],
+    ["outline", "アウトライン化・画像の埋め込み", "文字化けや画像抜けを防ぐ準備"],
+    ["pdf", "PDF入稿・入稿前チェック", "印刷会社ごとの入稿ガイドと見比べる"]],
+    ref: ["教材", "『入稿データのつくりかた 改訂版』・", ["ラクスル", "https://raksul.com/"], "の無料ガイド"] },
+  { c: "#92ad86", title: "紙の知識", time: "1〜2週間", items: [
+    ["kind", "紙の種類・厚さ・重さ", "コート紙・マット紙・上質紙から比べる"],
+    ["paint", "紙による発色の違い", "同じ色を違う紙で見比べる"],
+    ["choose", "用途に合わせた紙選び", "名刺、チラシ、タグ、それぞれに合う紙"],
+    ["feel", "紙の見本帳を触って比較する", "感じたことは「紙メモ」へ"]] },
+  { c: "#dc9fa0", title: "印刷方式と特殊加工", time: "好きなものから", items: [
+    ["letter", "活版印刷", "版を押しあてて刷る。凹みの風合いも魅力"],
+    ["riso", "リソグラフ", "1色ずつ重ねる。ズレやかすれも味になる"],
+    ["foil", "箔押し", "熱と圧力で箔を転写する"],
+    ["emboss", "エンボス・空押し", "インクを使わず、凹凸で見せる"]],
+    ref: ["参考サイト", ["JAM", "https://jam-p.com/"], "・", ["羽車", "https://www.haguruma.co.jp/"]] },
+  { c: "#8bacbc", title: "実際に作って印刷する", time: "知識を作品に", items: [
+    ["thanks", "サンキューカード"], ["shop", "ショップカード"], ["flyer", "ハンドメイドマルシェのチラシ"],
+    ["tag", "商品タグ・アクセサリー台紙"], ["wrap", "オリジナル包装紙"]],
+    ref: ["届いたら", "色・文字の読みやすさ・紙の質感を実物で確認"] },
+  { c: "#b18a9f", title: "misoreに活かす", time: "作ったものを届ける", items: [
+    ["insta", "自主制作としてInstagramに投稿"], ["canva", "Canvaテンプレートとして販売"],
+    ["service", "紙ものの制作サービスを展開"], ["order", "気に入ってくれた人から依頼を受ける"]] }
+];
+const PLAN = [["1〜3月", "DTP・印刷・紙もの制作", 1, 3], ["4〜6月", "色彩検定UC級の勉強（余裕があれば6月27日に受検）", 4, 6],
+  ["7月以降", "自主制作・misoreの販売", 7, 9], ["秋〜冬", "色彩検定1級に挑戦するか検討", 10, 12]];
+const ITEMS = [
+  { id: "book1", name: "入稿データのつくりかた 改訂版", price: 2860, note: "印刷入稿の実務を覚える本" },
+  { id: "book2", name: "印刷とデザインのハンドブック", price: 2750, note: "印刷・紙・色彩・配色・文字組みを図解で学ぶ本" },
+  { id: "raksul", name: "ラクスル 無料サンプル", price: 0, note: "紙の種類と厚さの比較に。会員登録が必要", url: "https://raksul.com/" },
+  { id: "jam", name: "JAM 紙の見本（ペラ紙・中厚紙）", price: 400, note: "色紙やクラフト紙など全39種類", url: "https://jam-p.com/" },
+  { id: "hagu1", name: "羽車 印刷色サンプル", price: 1540, note: "56枚セット。単品は1枚44円", url: "https://www.haguruma.co.jp/" },
+  { id: "hagu2", name: "羽車 箔押し・エンボス加工サンプル", price: 1980, note: "72枚セット。単品は1枚44円", url: "https://www.haguruma.co.jp/" }
+];
+const STATUS = [["欲しい", "#dcae45"], ["注文済み", "#8bacbc"], ["届いた", "#92ad86"]];
+const MEMO = [["touch", "手触り"], ["look", "色の見え方"], ["shop", "似合うお店"], ["make", "作りたいもの"]];
+const KEY = "paper-print-note-v1";
+const $ = id => document.getElementById(id);
+const yen = n => n ? n.toLocaleString("ja-JP") + "円" : "無料";
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+// 要素を作る。文字は必ずテキストとして入れる
+function el(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v !== undefined && v !== false) e.setAttribute(k, v === true ? "" : v);
+  }
+  e.append(...kids.filter(k => k != null));
+  return e;
+}
+
+// 保存データやバックアップの形を整える
+function clean(raw) {
+  const o = v => v && typeof v === "object" && !Array.isArray(v) ? v : {};
+  const list = v => Array.isArray(v) ? v.map(o) : [];
+  const s = (v, n) => typeof v === "string" ? v.slice(0, n) : "";
+  const r = o(raw), done = {}, status = {};
+  for (const st of STEPS) for (const [id] of st.items) if (o(r.done)[id] === true) done[id] = true;
+  const extra = list(r.extra).filter(x => s(x.name, 80)).map(x => ({ id: s(x.id, 40) || uid(), name: s(x.name, 80),
+    price: Math.min(9999999, Math.max(0, Math.round(Number(x.price)) || 0)) }));
+  for (const { id } of [...ITEMS, ...extra]) if ([1, 2].includes(o(r.status)[id])) status[id] = r.status[id];
+  const memos = list(r.memos).filter(x => s(x.name, 80)).map(x => {
+    const m = { id: s(x.id, 40) || uid(), name: s(x.name, 80) };
+    for (const [k] of MEMO) m[k] = s(x[k], 1000);
+    return m;
+  });
+  const pals = list(r.pals).map(x => ({ id: s(x.id, 40) || uid(), name: s(x.name, 60),
+    season: ["春", "夏", "秋", "冬"].includes(x.season) ? x.season : "",
+    colors: (Array.isArray(x.colors) ? x.colors : []).filter(c => /^#[0-9a-f]{6}$/i.test(c)).slice(0, 5)
+  })).filter(x => x.name && x.colors.length >= 3);
+  return { done, status, extra, memos, pals };
+}
+let state;
+try { state = clean(JSON.parse(localStorage.getItem(KEY))); } catch { state = clean(null); }
+function store() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); return true; }
+  catch { toast("このブラウザでは保存できませんでした。プライベートモードや空き容量を確認してください。"); return false; }
+}
+let timer;
+function toast(msg, undo) {
+  const t = $("toast");
+  clearTimeout(timer);
+  t.replaceChildren(el("span", {}, msg));
+  if (undo) t.append(el("button", { onclick: () => { t.hidden = true; undo(); } }, "元に戻す"));
+  t.hidden = false;
+  timer = setTimeout(() => t.hidden = true, undo ? 8000 : 4000);
+}
+function removeFrom(key, id, label) {
+  const i = state[key].findIndex(x => x.id === id), old = state[key][i];
+  state[key].splice(i, 1);
+  store(); renderAll();
+  toast(`「${label}」を削除しました`, () => { state[key].splice(i, 0, old); store(); renderAll(); });
+}
+
+// 見本帳
+const ALL = STEPS.flatMap(s => s.items.map(([id]) => ({ id, c: s.c })));
+function renderFan() {
+  const n = ALL.filter(x => state.done[x.id]).length;
+  const blades = ALL.map((x, i) => {
+    const a = -84 + 168 * i / (ALL.length - 1);
+    return `<g class="blade${state.done[x.id] ? " on" : ""}" style="--c:${x.c}" transform="translate(200 200) rotate(${a})"><rect x="-13" y="-186" width="26" height="122" rx="3"/></g>`;
+  });
+  const fan = $("fan");
+  if (fan.childElementCount) fan.querySelectorAll(".blade").forEach((b, i) => b.classList.toggle("on", !!state.done[ALL[i].id]));
+  else fan.innerHTML = blades.join("") + '<text x="200" y="180" font-size="34"></text><text x="200" y="202" font-size="13"></text>';
+  const t = fan.querySelectorAll("text");
+  t[0].textContent = n;
+  t[1].textContent = n === ALL.length ? "全色そろいました" : `/ ${ALL.length}色`;
+  fan.setAttribute("aria-label", `${ALL.length}項目のうち${n}項目が完了`);
+}
+function renderSteps() {
+  $("steps").replaceChildren(...STEPS.map((s, i) => {
+    const count = el("span", { class: "count" });
+    const update = () => count.textContent = `${s.items.filter(([id]) => state.done[id]).length} / ${s.items.length}`;
+    update();
+    return el("article", { class: "card", style: `--c:${s.c}` },
+      el("div", { class: "chip" }, el("div", {}, el("span", {}, `STEP ${i + 1}　${s.time}`), el("h3", {}, s.title)), count),
+      el("ul", { class: "checks" }, ...s.items.map(([id, name, note]) => {
+        const box = el("input", { type: "checkbox", onchange: () => {
+          if (box.checked) state.done[id] = true; else delete state.done[id];
+          store(); update(); renderFan();
+        } });
+        box.checked = !!state.done[id];
+        return el("li", {}, el("label", {}, box, el("span", {}, el("b", {}, name), note ? el("small", {}, note) : null)));
+      })),
+      s.ref ? el("p", { class: "ref" }, el("b", {}, s.ref[0] + "："), ...s.ref.slice(1).map(r =>
+        Array.isArray(r) ? el("a", { href: r[1], target: "_blank", rel: "noopener" }, r[0]) : r)) : null);
+  }));
+}
+function renderPlan() {
+  const d = new Date(), m = d.getMonth() + 1;
+  $("plan").replaceChildren(...PLAN.map(([when, what, a, b]) => {
+    const now = d.getFullYear() === 2027 && m >= a && m <= b;
+    return el("li", { class: now ? "now" : "" }, el("b", {}, when), el("span", {}, what + (now ? "（いまここ）" : "")));
+  }));
+}
+
+// あつめる
+function renderItems() {
+  const all = [...ITEMS, ...state.extra];
+  const sum = f => all.filter(x => f(state.status[x.id] || 0)).reduce((t, x) => t + x.price, 0).toLocaleString("ja-JP") + "円";
+  const totals = () => { $("sumWant").textContent = sum(s => s === 0); $("sumDone").textContent = sum(s => s > 0); };
+  totals();
+  $("itemList").replaceChildren(...all.map(x => {
+    const btns = STATUS.map(([label, c], i) => el("button", { type: "button", style: `--c:${c}`, onclick: () => {
+      if (i) state.status[x.id] = i; else delete state.status[x.id];
+      store(); mark(); totals();
+    } }, label));
+    const mark = () => btns.forEach((b, i) => b.setAttribute("aria-pressed", (state.status[x.id] || 0) === i));
+    mark();
+    const custom = state.extra.includes(x);
+    return el("article", { class: "card pad item" },
+      el("div", { class: "top" }, el("h3", {}, x.name), el("span", { class: "price" }, custom && !x.price ? "0円" : yen(x.price))),
+      x.note ? el("p", { class: "small" }, x.note, x.url ? "　" : "", x.url ? el("a", { href: x.url, target: "_blank", rel: "noopener" }, "公式サイト") : null) : null,
+      el("div", { class: "seg", role: "group", "aria-label": x.name + "の状態" }, ...btns),
+      custom ? el("div", {}, el("button", { class: "link del", onclick: () => removeFrom("extra", x.id, x.name) }, "削除")) : null);
+  }));
+}
+$("itemForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target.elements, name = f.name.value.trim();
+  if (!name) return f.name.focus();
+  state.extra.push({ id: uid(), name, price: Number(f.price.value) || 0 });
+  const ok = store(); renderItems(); e.target.reset();
+  if (ok) toast(`「${name}」を追加しました`);
+});
+
+// 紙メモ
+let editing = null;
+function endEdit() {
+  editing = null; $("memoForm").reset();
+  $("memoHead").textContent = "新しい紙メモ"; $("memoCancel").hidden = true;
+}
+function renderMemos() {
+  $("memoList").replaceChildren(...(state.memos.length ? state.memos.map(m => el("article", { class: "card pad memo" },
+    el("h3", {}, m.name),
+    el("dl", {}, ...MEMO.filter(([k]) => m[k]).map(([k, label]) => el("div", {}, el("dt", {}, label), el("dd", {}, m[k])))),
+    el("div", { class: "row" },
+      el("button", { class: "link", onclick: () => {
+        editing = m.id;
+        const f = $("memoForm").elements;
+        for (const k of ["name", ...MEMO.map(x => x[0])]) f[k].value = m[k];
+        $("memoHead").textContent = "紙メモを編集"; $("memoCancel").hidden = false;
+        $("memoForm").scrollIntoView({ block: "center" }); f.name.focus();
+      } }, "編集"),
+      el("button", { class: "link del", onclick: () => { if (editing === m.id) endEdit(); removeFrom("memos", m.id, m.name); } }, "削除"))))
+    : [el("p", { class: "empty" }, "まだメモはありません。最初の1枚を触ってみたら、ここへ。")]));
+}
+$("memoCancel").addEventListener("click", endEdit);
+$("memoForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target.elements, m = { id: editing || uid(), name: f.name.value.trim() };
+  if (!m.name) return f.name.focus();
+  for (const [k] of MEMO) m[k] = f[k].value.trim();
+  const i = state.memos.findIndex(x => x.id === m.id);
+  if (i >= 0) state.memos[i] = m; else state.memos.unshift(m);
+  const ok = store(); endEdit(); renderMemos();
+  if (ok) toast("紙メモを保存しました");
+});
+
+// 配色ノート
+const START = ["#dcae45", "#92ad86", "#dc9fa0", "#8bacbc", "#b18a9f"];
+let draft = START.slice(0, 4);
+function renderDraft() {
+  $("colors").replaceChildren(...draft.map((c, i) => {
+    const inp = el("input", { type: "color", "aria-label": `${i + 1}色目`, oninput: () => { draft[i] = inp.value; box.style.background = inp.value; } });
+    inp.value = c;
+    const box = el("label", { style: `background:${c}` }, inp);
+    return box;
+  }));
+  $("colorAdd").disabled = draft.length >= 5;
+  $("colorDel").disabled = draft.length <= 3;
+}
+$("colorAdd").addEventListener("click", () => { draft.push(START[draft.length]); renderDraft(); });
+$("colorDel").addEventListener("click", () => { draft.pop(); renderDraft(); });
+function textOn(hex) {
+  const [r, g, b] = [1, 3, 5].map(i => { const v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
+  return .2126 * r + .7152 * g + .0722 * b > .179 ? "#000" : "#fff";
+}
+async function copy(hex) {
+  try { await navigator.clipboard.writeText(hex); toast(`${hex} をコピーしました`); }
+  catch { toast(`カラーコードは ${hex} です`); }
+}
+function renderPals() {
+  $("palList").replaceChildren(...(state.pals.length ? state.pals.map(p => el("article", { class: "card pal" },
+    el("div", { class: "strip" }, ...p.colors.map(c => el("button", { style: `background:${c};color:${textOn(c)}`, "aria-label": `${c}をコピー`, onclick: () => copy(c) }, c.toUpperCase()))),
+    el("div", { class: "pad" }, el("h3", {}, p.name),
+      el("p", { class: "small" }, (p.season ? p.season + "の配色。" : "") + "色をタップするとカラーコードをコピー"),
+      el("button", { class: "link del", onclick: () => removeFrom("pals", p.id, p.name) }, "削除"))))
+    : [el("p", { class: "empty" }, "まだ配色はありません。上の色を変えて、最初の1組を保存してみて。")]));
+}
+$("palForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target.elements, name = f.name.value.trim();
+  if (!name) return f.name.focus();
+  state.pals.unshift({ id: uid(), name, season: f.season.value, colors: [...draft] });
+  const ok = store(); renderPals(); e.target.reset();
+  if (ok) toast("配色を保存しました");
+});
+
+// バックアップ
+$("save").addEventListener("click", () => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
+  const a = el("a", { href: url, download: "paper-print-note.json" });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+});
+$("load").addEventListener("click", () => $("file").click());
+$("file").addEventListener("change", async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const raw = JSON.parse(await file.text());
+    if (!raw || typeof raw.done !== "object" || !Array.isArray(raw.memos)) throw 0;
+    const old = state;
+    state = clean(raw); const ok = store(); endEdit(); renderAll();
+    if (ok) toast("記録を戻しました", () => { state = old; store(); renderAll(); });
+  } catch { toast("このファイルは読み込めませんでした。保存したJSONファイルを選んでください。"); }
+  e.target.value = "";
+});
+
+// タブ
+const TABS = ["road", "items", "memo", "color"];
+function show() {
+  const tab = TABS.find(t => "#/" + t === location.hash) || "road";
+  for (const t of TABS) $(t).hidden = t !== tab;
+  document.querySelectorAll("[data-tab]").forEach(b => b.dataset.tab === tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+}
+document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => {
+  history.pushState(null, "", "#/" + b.dataset.tab); show();
+  const top = document.querySelector("main").offsetTop - (innerWidth >= 760 ? 60 : 0);
+  if (scrollY > top || b.dataset.tab !== "road") scrollTo(0, top);
+}));
+addEventListener("popstate", show);
+addEventListener("hashchange", show);
+// 別のタブで変更されたときも最新にそろえる
+addEventListener("storage", e => { if (e.key === KEY) { try { state = clean(JSON.parse(e.newValue)); renderAll(); } catch {} } });
+
+function renderAll() { renderFan(); renderSteps(); renderItems(); renderMemos(); renderPals(); }
+renderPlan(); renderDraft(); renderAll(); show();
+</script>
 </body>
 </html>
