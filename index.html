@@ -181,7 +181,7 @@ details .row { margin-top: 12px; }
   </section>
 
   <section id="items" hidden>
-    <div class="lead"><h2>本とサンプルをあつめる</h2><p>価格は2026年12月のメモで、送料は別。注文前に公式サイトで確認。</p></div>
+    <div class="lead"><h2>本とサンプルをあつめる</h2><p>価格は2026年12月のメモで、送料と電子版の本は合計に入れていません。注文前に公式サイトで確認。</p></div>
     <div class="stack">
       <div class="card sum"><div>これから買う<strong id="sumWant"></strong></div><div>注文済み・届いた<strong id="sumDone"></strong></div></div>
       <div class="stack" id="itemList"></div>
@@ -265,13 +265,15 @@ const STEPS = [
 ];
 const PLAN = [["1〜3月", "DTP・印刷・紙もの制作", 1, 3], ["4〜6月", "色彩検定UC級の勉強（余裕があれば6月27日に受検）", 4, 6],
   ["7月以降", "自主制作・misoreの販売", 7, 9], ["秋〜冬", "色彩検定1級に挑戦するか検討", 10, 12]];
+// start: 最初の状態（0 欲しい / 1 注文済み / 2 届いた）、old: 注文していなければ表示しない
 const ITEMS = [
-  { id: "book1", name: "入稿データのつくりかた 改訂版", price: 2860, note: "印刷入稿の実務を覚える本" },
-  { id: "book2", name: "印刷とデザインのハンドブック", price: 2750, note: "印刷・紙・色彩・配色・文字組みを図解で学ぶ本" },
+  { id: "asobi2", name: "JAM あそびかたろぐ２", price: 2200, note: "紙の見本・厚紙見本・カラーチャート・入稿の本が入ったバインダー", url: "https://jam-p.com/?pid=167794337" },
   { id: "raksul", name: "ラクスル 無料サンプル", price: 0, note: "紙の種類と厚さの比較に。会員登録が必要", url: "https://raksul.com/" },
-  { id: "jam", name: "JAM 紙の見本（ペラ紙・中厚紙）", price: 400, note: "色紙やクラフト紙など全39種類", url: "https://jam-p.com/" },
-  { id: "hagu1", name: "羽車 印刷色サンプル", price: 1540, note: "56枚セット。単品は1枚44円", url: "https://www.haguruma.co.jp/" },
-  { id: "hagu2", name: "羽車 箔押し・エンボス加工サンプル", price: 1980, note: "72枚セット。単品は1枚44円", url: "https://www.haguruma.co.jp/" }
+  { id: "jam", name: "JAM 紙の見本（ペラ紙・中厚紙）", price: 400, note: "あそびかたろぐ２にも入っている見本", url: "https://jam-p.com/?pid=168069796", old: true },
+  { id: "hagu2", name: "羽車 箔押し・エンボス加工サンプル", price: 1980, note: "72枚セット。単品は1枚44円。STEP 3まで進んだら", url: "https://www.haguruma.co.jp/" },
+  { id: "hagu1", name: "羽車 印刷色サンプル", price: 1540, note: "56枚セット。単品は1枚44円。急がなくて大丈夫", url: "https://www.haguruma.co.jp/" },
+  { id: "book1", name: "入稿データのつくりかた 改訂版", price: 0, label: "電子版", start: 2, note: "印刷入稿の実務を覚える本" },
+  { id: "book2", name: "印刷とデザインのハンドブック", price: 0, label: "電子版", start: 2, note: "印刷・紙・色彩・配色・文字組みを図解で学ぶ本" }
 ];
 const STATUS = [["欲しい", "#dcae45"], ["注文済み", "#8bacbc"], ["届いた", "#92ad86"]];
 const MEMO = [["touch", "手触り"], ["look", "色の見え方"], ["shop", "似合うお店"], ["make", "作りたいもの"]];
@@ -300,7 +302,7 @@ function clean(raw) {
   for (const st of STEPS) for (const [id] of st.items) if (o(r.done)[id] === true) done[id] = true;
   const extra = list(r.extra).filter(x => s(x.name, 80)).map(x => ({ id: s(x.id, 40) || uid(), name: s(x.name, 80),
     price: Math.min(9999999, Math.max(0, Math.round(Number(x.price)) || 0)) }));
-  for (const { id } of [...ITEMS, ...extra]) if ([1, 2].includes(o(r.status)[id])) status[id] = r.status[id];
+  for (const { id } of [...ITEMS, ...extra]) if ([0, 1, 2].includes(o(r.status)[id])) status[id] = r.status[id];
   const memos = list(r.memos).filter(x => s(x.name, 80)).map(x => {
     const m = { id: s(x.id, 40) || uid(), name: s(x.name, 80) };
     for (const [k] of MEMO) m[k] = s(x[k], 1000);
@@ -379,20 +381,21 @@ function renderPlan() {
 
 // あつめる
 function renderItems() {
-  const all = [...ITEMS, ...state.extra];
-  const sum = f => all.filter(x => f(state.status[x.id] || 0)).reduce((t, x) => t + x.price, 0).toLocaleString("ja-JP") + "円";
+  const now = x => state.status[x.id] ?? x.start ?? 0;
+  const all = [...ITEMS.filter(x => !x.old || now(x)), ...state.extra];
+  const sum = f => all.filter(x => f(now(x))).reduce((t, x) => t + x.price, 0).toLocaleString("ja-JP") + "円";
   const totals = () => { $("sumWant").textContent = sum(s => s === 0); $("sumDone").textContent = sum(s => s > 0); };
   totals();
   $("itemList").replaceChildren(...all.map(x => {
     const btns = STATUS.map(([label, c], i) => el("button", { type: "button", style: `--c:${c}`, onclick: () => {
-      if (i) state.status[x.id] = i; else delete state.status[x.id];
+      state.status[x.id] = i;
       store(); mark(); totals();
     } }, label));
-    const mark = () => btns.forEach((b, i) => b.setAttribute("aria-pressed", (state.status[x.id] || 0) === i));
+    const mark = () => btns.forEach((b, i) => b.setAttribute("aria-pressed", now(x) === i));
     mark();
     const custom = state.extra.includes(x);
     return el("article", { class: "card pad item" },
-      el("div", { class: "top" }, el("h3", {}, x.name), el("span", { class: "price" }, custom && !x.price ? "0円" : yen(x.price))),
+      el("div", { class: "top" }, el("h3", {}, x.name), el("span", { class: "price" }, x.label || (custom && !x.price ? "0円" : yen(x.price)))),
       x.note ? el("p", { class: "small" }, x.note, x.url ? "　" : "", x.url ? el("a", { href: x.url, target: "_blank", rel: "noopener" }, "公式サイト") : null) : null,
       el("div", { class: "seg", role: "group", "aria-label": x.name + "の状態" }, ...btns),
       custom ? el("div", {}, el("button", { class: "link del", onclick: () => removeFrom("extra", x.id, x.name) }, "削除")) : null);
